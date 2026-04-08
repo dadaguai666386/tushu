@@ -3,6 +3,8 @@ package com.ruoyi;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.boot.jdbc.autoconfigure.DataSourceAutoConfiguration;
+import org.springframework.context.annotation.ComponentScan;
+import org.mybatis.spring.annotation.MapperScan;
 
 /**
  * 启动程序
@@ -10,6 +12,8 @@ import org.springframework.boot.jdbc.autoconfigure.DataSourceAutoConfiguration;
  * @author ruoyi
  */
 @SpringBootApplication(exclude = { DataSourceAutoConfiguration.class })
+@ComponentScan({"com.ruoyi", "com.tsg"})
+@MapperScan({"com.ruoyi.**.mapper", "com.tsg.mapper"})
 public class RuoYiApplication
 {
     public static void main(String[] args)

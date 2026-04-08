@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.tsg.mapper.TsBookMapper">
+    
+    <resultMap type="TsBook" id="TsBookResult">
+        <result property="bianhao"    column="bianhao"    />
+        <result property="name"    column="name"    />
+        <result property="image"    column="image"    />
+        <result property="typeId"    column="type_id"    />
+    </resultMap>
+
+    <sql id="selectTsBookVo">
+        select bianhao, name, image, type_id from ts_book
+    </sql>
+
+    <select id="selectTsBookList" parameterType="TsBook" resultMap="TsBookResult">
+        <include refid="selectTsBookVo"/>
+        <where>  
+            <if test="name != null  and name != ''"> and name like concat('%', #{name}, '%')</if>
+        </where>
+    </select>
+    
+    <select id="selectTsBookByBianhao" parameterType="Long" resultMap="TsBookResult">
+        <include refid="selectTsBookVo"/>
+        where bianhao = #{bianhao}
+    </select>
+
+    <insert id="insertTsBook" parameterType="TsBook">
+        insert into ts_book
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="bianhao != null">bianhao,</if>
+            <if test="name != null">name,</if>
+            <if test="image != null">image,</if>
+            <if test="typeId != null">type_id,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="bianhao != null">#{bianhao},</if>
+            <if test="name != null">#{name},</if>
+            <if test="image != null">#{image},</if>
+            <if test="typeId != null">#{typeId},</if>
+         </trim>
+    </insert>
+
+    <update id="updateTsBook" parameterType="TsBook">
+        update ts_book
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="name != null">name = #{name},</if>
+            <if test="image != null">image = #{image},</if>
+            <if test="typeId != null">type_id = #{typeId},</if>
+        </trim>
+        where bianhao = #{bianhao}
+    </update>
+
+    <delete id="deleteTsBookByBianhao" parameterType="Long">
+        delete from ts_book where bianhao = #{bianhao}
+    </delete>
+
+    <delete id="deleteTsBookByBianhaos" parameterType="String">
+        delete from ts_book where bianhao in 
+        <foreach item="bianhao" collection="array" open="(" separator="," close=")">
+            #{bianhao}
+        </foreach>
+    </delete>
+</mapper>

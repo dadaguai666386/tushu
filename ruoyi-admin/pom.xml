@@ -54,6 +54,12 @@
             <artifactId>ruoyi-generator</artifactId>
         </dependency>
 
+        <dependency>
+            <groupId>com.tsg</groupId>
+            <artifactId>ruoyi-tsg</artifactId>
+            <version>3.9.2</version>
+        </dependency>
+
     </dependencies>
 
     <build>
